@@ -54,7 +54,7 @@ class _ScanScreenState extends State<ScanScreen> {
       final results = await _tfliteService.runModelOnImage(_image!);
 
       if (results != null && results.isNotEmpty) {
-        final topResult = results[0];
+        final topResult = results;
         final String label = topResult['label'];
         final double confidence = topResult['confidence'];
         final int inferenceTime = topResult['inferenceTime'] ?? 0;
@@ -64,7 +64,7 @@ class _ScanScreenState extends State<ScanScreen> {
           confidence: confidence,
           dateTime: DateTime.now().toIso8601String(),
           imagePath: _image!.path,
-          inferenceTime: inferenceTime,
+          inferenceTime: inferenceTime, preprocessTime: topResult['preprocessTime'],
         ));
 
         if (mounted) {
