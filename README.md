@@ -1,16 +1,38 @@
-# malaria_app
+# Malaria Detection (MalariaScan)
 
-A new Flutter project.
+A Flutter app for on-device screening of blood smear images for malaria parasites, using TensorFlow Lite.
 
-## Getting Started
+> **Disclaimer:** This app is a screening aid only. It is not a validated diagnostic tool, and results must be confirmed by a qualified health professional.
 
-This project is a starting point for a Flutter application.
+## Features
+- Capture an image with the camera or choose one from the gallery
+- On-device classification with a confidence score
+- Scan history saved locally, with an option to clear it
+- Performance screen showing device details and average inference and preprocessing times
+- Selectable accent colors
 
-A few resources to get you started if this is your first Flutter project:
+## How it works
+1. The image is rotated to its correct orientation and resized to 224 × 224.
+2. Pixel values are scaled to the range 0–1.
+3. The model (`assets/Model/malaria.tflite`) runs on the CPU.
+4. The app reports the most likely class: **Parasite**, **Uninfected** or **Other**.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tech stack
+Flutter, Dart, `tflite_flutter`, `image`, `image_picker`, `provider`, `shared_preferences`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Getting started
+You need a Flutter SDK that includes Dart 3.10.8 or newer.
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Project structure
+```
+lib/
+  main.dart     App entry point, theme and routes
+  screens/      User interface
+  services/     Model inference, scan history and theme
+assets/Model/   TensorFlow Lite model and labels
+```
